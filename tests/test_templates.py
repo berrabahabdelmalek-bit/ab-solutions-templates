@@ -12,7 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "site-generator"))
+sys.path.insert(0, str(ROOT / "html-templates"))
 
+import personnaliser  # noqa: E402
 import studio_server  # noqa: E402
 
 
@@ -265,6 +267,62 @@ class TestProtectionPost(unittest.TestCase):
         ok, code, _ = self.verifier(self.entetes(**{"Content-Type": "text/plain"}))
         self.assertFalse(ok)
         self.assertEqual(code, 415)
+
+
+class TestPersonnaliser(unittest.TestCase):
+    VALEURS = {
+        "nom": "Plomberie Dupont & Fils",
+        "domaine": "https://www.plomberie-dupont.fr/",
+        "telephone": "06 12 34 56 78",
+        "email": "contact@plomberie-dupont.fr",
+        "ville": "Lyon", "code_postal": "69001",
+        "adresse": "1 rue des Tests", "siret": "123 456 789 00010",
+        "commune_2": "Villeurbanne", "commune_3": "Bron",
+        "commune_4": "Vaulx-en-Velin", "commune_5": "Décines",
+        "commune_6": "Meyzieu", "lat": 45.7640, "lon": 4.8357,
+    }
+
+    def test_personnalisation_complete_sans_restant(self) -> None:
+        for template in personnaliser.TEMPLATES:
+            with tempfile.TemporaryDirectory() as tmp:
+                sortie = _Path(tmp) / "site"
+                restants = personnaliser.personnaliser(
+                    template, sortie, dict(self.VALEURS))
+                self.assertEqual(restants, [], template)
+                index = (sortie / "index.html").read_text(encoding="utf-8")
+                self.assertIn("Plomberie Dupont &amp; Fils", index)
+                self.assertIn("www.plomberie-dupont.fr", index)
+                self.assertIn("tel:+33612345678", index)
+                self.assertIn("marker=45.764000,4.835700", index)
+                self.assertIn("bbox=4.6557,45.6940,5.0157,45.8340", index)
+                self.assertEqual(
+                    re.findall(r"\[[A-ZÀ-Ÿ][A-ZÀ-Ÿ0-9_ ]*\]", index), [])
+
+    def test_valeurs_manquantes_signalees(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                personnaliser.personnaliser(
+                    "plombier", _Path(tmp) / "site", {"nom": "X"})
+
+    def test_domaine_et_email_valides(self) -> None:
+        self.assertEqual(personnaliser.valider_domaine("https://www.exemple.fr/"),
+                         "exemple.fr")
+        with self.assertRaises(ValueError):
+            personnaliser.valider_domaine("pas un domaine")
+        with self.assertRaises(ValueError):
+            personnaliser.valider_email("pas-un-email")
+
+    def test_nouveaux_templates_metiers(self) -> None:
+        for template, schema in (("plombier", "Plumber"), ("coiffeur", "HairSalon")):
+            index = ROOT / "html-templates" / template / "index.html"
+            mentions = ROOT / "html-templates" / template / "mentions-legales.html"
+            self.assertTrue(index.exists(), template)
+            self.assertTrue(mentions.exists(), template)
+            contenu = index.read_text(encoding="utf-8")
+            self.assertIn(f'"@type": "{schema}"', contenu)
+            self.assertIn('data-netlify="true"', contenu)
+            self.assertIn("srcset=", contenu)
+            self.assertIn("bbox=[BBOX]", contenu)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,21 @@ versions selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- README en anglais (`README.en.md`), lié depuis le README FR.
+- Nouveaux templates HTML métiers `plombier/` et `coiffeur/` (JSON-LD
+  `Plumber`/`HairSalon`, tarifs, FAQ, formulaire Netlify, mentions
+  légales), sur le modèle du template menuiserie.
+- `html-templates/personnaliser.py` : copie un template et remplace tous
+  les placeholders (CLI ou fichier JSON), carte OpenStreetMap
+  paramétrable par `--lat`/`--lon`, échec si un placeholder subsiste.
+- Pages mentions légales / confidentialité / CGV pour le template
+  menuiserie (liens de pied de page désormais fonctionnels).
+- Images responsives (`srcset` + `sizes` + dimensions) dans les
+  templates HTML et la vitrine React (moins de CLS).
+- Workflow GitHub Pages prêt mais **non activé** (déclenchement manuel
+  uniquement) pour la démo en ligne des 8 métiers ; base Vite relative.
+
 ### Sécurité
 - Générateur : échappement HTML systématique du contenu utilisateur/IA,
   blocs libres échappés par défaut (HTML brut sur demande explicite),

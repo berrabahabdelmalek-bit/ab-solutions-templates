@@ -1,0 +1,49 @@
+# Démo en ligne des 8 métiers via GitHub Pages.
+#
+# NON ACTIVÉ par défaut : ce workflow ne se déclenche que manuellement.
+# Pour l'activer (décision du propriétaire du dépôt) :
+#   1. Settings > Pages > Build and deployment > Source : GitHub Actions
+#   2. Actions > "GitHub Pages (démo)" > Run workflow
+# La démo sera alors publiée sur
+# https://berrabahabdelmalek-bit.github.io/ab-solutions-templates/
+# (routes en #/demo/<métier>, compatibles avec un hébergement statique).
+name: GitHub Pages (démo)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: react-8-demos/package-lock.json
+      - name: Build React 8 demos
+        working-directory: react-8-demos
+        run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: react-8-demos/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

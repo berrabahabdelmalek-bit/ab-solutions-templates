@@ -7,25 +7,52 @@
 
 Collection open source de **templates de sites vitrines sur mesure** pour artisans, commerces locaux, indépendants et TPE/PME — optimisés pour la conversion, le SEO local et l'accessibilité.
 
+🇬🇧 [English version](README.en.md)
+
 ## Contenu du dépôt
 
 | Dossier | Description | Stack |
 |---|---|---|
-| [`html-templates/menuiserie-artisan/`](html-templates/menuiserie-artisan/) | Template multi-pages SEO local pour artisan du bâtiment (JSON-LD `HomeAndConstructionBusiness`, Open Graph, FAQ, formulaire devis) | HTML5 / CSS3 pur (zéro dépendance) |
+| [`html-templates/menuiserie-artisan/`](html-templates/menuiserie-artisan/) | Template multi-pages SEO local pour artisan du bâtiment (JSON-LD `HomeAndConstructionBusiness`, Open Graph, FAQ, formulaire devis, mentions légales/confidentialité/CGV) | HTML5 / CSS3 pur (zéro dépendance) |
+| [`html-templates/plombier/`](html-templates/plombier/) | Template une page plombier (JSON-LD `Plumber`, tarifs, FAQ, zone OSM, formulaire Netlify, mentions légales) | HTML5 / CSS3 pur |
+| [`html-templates/coiffeur/`](html-templates/coiffeur/) | Template une page salon de coiffure (JSON-LD `HairSalon`, tarifs, FAQ, zone OSM, formulaire Netlify, mentions légales) | HTML5 / CSS3 pur |
+| [`html-templates/personnaliser.py`](html-templates/personnaliser.py) | Script de personnalisation : copie un template et remplace tous les placeholders (dont la carte OSM via `--lat`/`--lon`) | Python 3 (stdlib) |
 | [`react-8-demos/`](react-8-demos/) | Vitrine agence + **8 démos métiers interactives** (Restaurant, Coiffeur, Plombier, Avocat, Médecin, Immobilier, Fitness, Agence) avec routage partageable (`#/demo/plombier`, page 404) et animations | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion |
 | [`site-generator/`](site-generator/) | Studio local de génération de sites multi-thèmes (8 thèmes Tailwind + export HTML + fallback sans clé API ou génération IA via API OpenAI-compatible / NVIDIA NIM) | Python 3, HTML/Tailwind |
 
 ---
 
-## 1. Template HTML pur (`html-templates/menuiserie-artisan/`)
+## 1. Templates HTML purs (`html-templates/`)
 
-Ouvrir directement `html-templates/menuiserie-artisan/index.html` dans un navigateur ou servir le dossier en statique :
+Trois métiers : `menuiserie-artisan/` (multi-pages), `plombier/` et
+`coiffeur/` (une page). SEO local (JSON-LD, Open Graph), FAQ, tarifs,
+formulaire Netlify réel, carte OpenStreetMap paramétrable, images
+responsives (`srcset` + dimensions).
+
+Personnalisation automatique (recommandé) — copie le template sans
+toucher à l'original et remplace `[NOM]`, `[DOMAINE]`, `[TÉLÉPHONE]`,
+`[EMAIL]`, `[VILLE]`, `[CODE_POSTAL]`, `[ADRESSE]`, `[SIRET]`,
+`[COMMUNE_2]`…`[COMMUNE_6]` et la carte (`[LAT]`/`[LON]`/`[BBOX]`) :
 
 ```bash
-python -m http.server 8000 --directory html-templates/menuiserie-artisan
+python html-templates/personnaliser.py --template plombier --sortie ../mon-site \
+    --nom "Plomberie Dupont" --domaine plomberie-dupont.fr \
+    --telephone "06 12 34 56 78" --email contact@plomberie-dupont.fr \
+    --ville Lyon --code-postal 69001 --adresse "1 rue des Tests" \
+    --siret "123 456 789 00010" \
+    --commune-2 Villeurbanne --commune-3 Bron --commune-4 Vaulx-en-Velin \
+    --commune-5 Décines --commune-6 Meyzieu \
+    --lat 45.7640 --lon 4.8357
 ```
 
-Remplacez les balises `[NOM]`, `[DOMAINE]`, `[TÉLÉPHONE]`, `[EMAIL]`, `[VILLE]` et `[CODE_POSTAL]` par vos informations.
+Ou avec un fichier JSON : `--config mon-entreprise.json` (mêmes clés).
+Le script échoue s'il reste un placeholder, sauf `--autoriser-restants`.
+
+Aperçu local d'un template :
+
+```bash
+python -m http.server 8000 --directory html-templates/plombier
+```
 
 ---
 
@@ -42,6 +69,12 @@ Build de production :
 ```bash
 npm run build
 ```
+
+Chaque démo a une URL partageable (`#/demo/plombier`, `#/demo/coiffeur`…),
+avec page 404. Un workflow GitHub Pages prêt à l'emploi est fourni
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) mais
+**non activé** : déclenchement manuel uniquement, après activation de
+Pages dans les réglages du dépôt (voir les commentaires du fichier).
 
 ---
 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coiffeur à [VILLE] ([CODE_POSTAL]) — Coupe, Couleur & Balayage | [NOM]</title>
+  <meta name="description" content="Salon de coiffure à [VILLE] ([CODE_POSTAL]). Coupe femme, homme et enfant, couleur, balayage, soins. Rendez-vous en ligne ou par téléphone.">
+  <link rel="canonical" href="https://www.[DOMAINE].fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.[DOMAINE].fr/">
+  <meta property="og:title" content="Coiffeur à [VILLE] ([CODE_POSTAL]) — Coupe, Couleur & Balayage | [NOM]">
+  <meta property="og:description" content="Salon de coiffure à [VILLE] ([CODE_POSTAL]). Coupe femme, homme et enfant, couleur, balayage, soins. Rendez-vous en ligne ou par téléphone.">
+  <meta property="og:image" content="https://www.[DOMAINE].fr/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "[NOM ENTREPRISE]",
+    "legalName": "[RAISON SOCIALE]",
+    "url": "https://www.[DOMAINE].fr",
+    "telephone": "[TÉLÉPHONE]",
+    "email": "[EMAIL]",
+    "address": {"@type": "PostalAddress", "streetAddress": "[ADRESSE]",
+      "addressLocality": "[VILLE]", "postalCode": "[CODE_POSTAL]", "addressCountry": "FR"},
+    "areaServed": [{"@type": "City", "name": "[VILLE]"}, {"@type": "City", "name": "[COMMUNE_2]"}, {"@type": "City", "name": "[COMMUNE_3]"}],
+    "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "09:00", "closes": "19:00"}
+  }
+  </script>
+  <style>
+:root{--accent:#9d4edd;--accent-dark:#7b2cbf;--ink:#0f172a;--muted:#475569;--soft:#faf5ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e8f0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
+.logo{font-weight:900;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav a{margin-left:1.25rem;color:var(--muted);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.8rem;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--accent-dark)}
+.btn-ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.hero{background:var(--soft);padding:4rem 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}nav{display:none}}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+h1{font-size:2.6rem;line-height:1.12;margin:.5rem 0 1rem}h2{font-size:2rem;margin:0 0 1rem}
+.hero img,.gallery img{width:100%;height:auto;border-radius:1.25rem;object-fit:cover}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.badges span{background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:700}
+section{padding:4rem 0}.alt{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2rem}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.6rem}
+.card h3{margin:.4rem 0}.price{font-size:1.8rem;font-weight:900;color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2rem}
+figure{margin:0}figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+@media(max-width:820px){.zone{grid-template-columns:1fr}}
+.zone iframe{width:100%;height:320px;border:0;border-radius:1.25rem}
+.zone-list{columns:2;padding-left:1.1rem}
+details{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1rem 1.25rem;margin-bottom:.8rem}
+summary{font-weight:800;cursor:pointer}
+form{display:grid;gap:1rem;max-width:640px}
+label{font-weight:700;font-size:.9rem;display:block;margin-bottom:.35rem}
+input,select,textarea{width:100%;padding:.8rem 1rem;border:1px solid #cbd5e1;border-radius:.8rem;font:inherit}
+.hidden{display:none}
+footer{background:var(--ink);color:#cbd5e1;padding:3rem 0 2rem}
+footer a{color:#fff}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.footer-bottom{border-top:1px solid #334155;margin-top:2rem;padding-top:1.25rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="/">[NOM ENTREPRISE]</a>
+    <nav>
+      <a href="#services">Services</a><a href="#tarifs">Tarifs</a>
+      <a href="#zone">Zone</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="tel:[TÉLÉPHONE]">📞 [TÉLÉPHONE]</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">📍 Salon de coiffure à [VILLE]</span>
+      <h1>Coiffeur à [VILLE] — coupe, couleur et soins sur mesure</h1>
+      <p>Bienvenue chez [NOM ENTREPRISE], votre salon à [VILLE] : diagnostic personnalisé, produits respectueux du cheveu et rendez-vous sans attente.</p>
+      <p>
+        <a class="btn" href="#contact">Prendre rendez-vous</a>
+        <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
+      </p>
+      <div class="badges"><span>✓ Diagnostic offert</span><span>✓ Produits professionnels</span><span>✓ Sans rendez-vous selon dispo</span></div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=1200&q=80 1200w" sizes="(max-width: 768px) 100vw, 50vw" width="900" height="600" alt="Salon de coiffure à [VILLE]" loading="eager" fetchpriority="high">
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <span class="eyebrow">Nos services</span>
+    <h2>Coupe, couleur et soins</h2>
+    <div class="grid">
+        <article class="card"><h3>✂️ Coupe femme</h3><p>Diagnostic, shampoing, coupe et brushing adaptés à votre morphologie.</p></article>
+        <article class="card"><h3>💈 Coupe homme</h3><p>Coupe aux ciseaux ou tondeuse, finitions nettes, taille de barbe en option.</p></article>
+        <article class="card"><h3>🎨 Couleur & balayage</h3><p>Coloration, mèches, balayage et patine pour un résultat naturel.</p></article>
+        <article class="card"><h3>🌿 Soins capillaires</h3><p>Soins réparateurs, lissage et rituels adaptés à vos cheveux.</p></article>
+        <article class="card"><h3>👧 Coupe enfant</h3><p>Première coupe en douceur, jusqu'à 12 ans.</p></article>
+        <article class="card"><h3>👰 Coiffure événement</h3><p>Chignon et coiffure de mariée, essai inclus sur devis.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <span class="eyebrow">Réalisations</span>
+    <h2>Le salon en images</h2>
+    <div class="gallery">
+        <figure><img src="https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1522337660856-8dfe7b0e8cad?auto=format&fit=crop&w=1200&q=80 1200w" sizes="(max-width: 768px) 100vw, 50vw" width="900" height="600" alt="Salon de coiffure à [VILLE]" loading="lazy"><figcaption>Le salon<span> — [VILLE]</span></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80 1200w" sizes="(max-width: 768px) 100vw, 50vw" width="900" height="600" alt="Espace coiffage à [COMMUNE_2]" loading="lazy"><figcaption>Espace coiffage<span> — [COMMUNE_2]</span></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80 1200w" sizes="(max-width: 768px) 100vw, 50vw" width="900" height="600" alt="Coupe et brushing à [COMMUNE_3]" loading="lazy"><figcaption>Coupe &amp; brushing<span> — [COMMUNE_3]</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="container">
+    <span class="eyebrow">Transparence</span>
+    <h2>Nos tarifs indicatifs</h2>
+    <p>Prix TTC indicatifs, confirmés par devis gratuit avant toute intervention.</p>
+    <div class="grid">
+        <article class="card"><h3>Coupe femme</h3><p class="price">dès 39 €</p><p>Shampoing, coupe et brushing.</p><a class="btn" href="#contact">Réserver</a></article>
+        <article class="card"><h3>Coupe homme</h3><p class="price">dès 24 €</p><p>Coupe et finitions, barbe en option.</p><a class="btn" href="#contact">Réserver</a></article>
+        <article class="card"><h3>Balayage</h3><p class="price">dès 79 €</p><p>Diagnostic, balayage, patine et soin.</p><a class="btn" href="#contact">Demander un avis</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="zone" class="alt">
+  <div class="container zone">
+    <div>
+      <span class="eyebrow">Zone d'intervention</span>
+      <h2>Nous intervenons à [VILLE] et alentour</h2>
+      <ul class="zone-list">
+        <li>[VILLE]</li><li>[COMMUNE_2]</li><li>[COMMUNE_3]</li>
+        <li>[COMMUNE_4]</li><li>[COMMUNE_5]</li><li>[COMMUNE_6]</li>
+      </ul>
+    </div>
+    <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=[BBOX]&layer=mapnik&marker=[LAT],[LON]"
+            title="Zone d'intervention autour de [VILLE]" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <span class="eyebrow">Questions fréquentes</span>
+    <h2>Vos questions, nos réponses</h2>
+      <details><summary>Faut-il prendre rendez-vous ?</summary><p>Le rendez-vous est conseillé le samedi ; en semaine, nous accueillons aussi sans rendez-vous selon les disponibilités.</p></details>
+      <details><summary>Proposez-vous un diagnostic avant couleur ?</summary><p>Oui, gratuit et sans engagement, pour choisir la technique adaptée à vos cheveux.</p></details>
+      <details><summary>Quels produits utilisez-vous ?</summary><p>Des gammes professionnelles sélectionnées pour le respect du cheveu et du cuir chevelu.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h2>Prendre rendez-vous</h2>
+    <p>Ou directement au <a href="tel:[TÉLÉPHONE]">[TÉLÉPHONE]</a> —
+       <a href="mailto:[EMAIL]">[EMAIL]</a> — [ADRESSE], [CODE_POSTAL] [VILLE]</p>
+    <form name="rdv-coiffeur" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="rdv-coiffeur">
+      <p class="hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
+      <div><label for="f-nom">Nom *</label>
+        <input id="f-nom" name="nom" required autocomplete="name" placeholder="Votre nom"></div>
+      <div><label for="f-tel">Téléphone *</label>
+        <input id="f-tel" name="telephone" type="tel" required autocomplete="tel" placeholder="06 00 00 00 00"></div>
+      <div><label for="f-type">Votre demande *</label>
+        <select id="f-type" name="type" required>
+          <option value="" disabled selected>Choisir...</option>
+            <option>Coupe femme</option>
+            <option>Coupe homme</option>
+            <option>Couleur / balayage</option>
+            <option>Soin</option>
+            <option>Événement / mariage</option>
+        </select></div>
+      <div><label for="f-msg">Message *</label>
+        <textarea id="f-msg" name="message" rows="4" required placeholder="Prestation souhaitée, disponibilités, longueur de cheveux..."></textarea></div>
+      <button class="btn" type="submit">ENVOYER MA DEMANDE</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3>[NOM ENTREPRISE]</h3><p>Salon de coiffure à [VILLE] ([CODE_POSTAL]) : coupe, couleur, balayage et soins. Diagnostic offert.</p></div>
+      <div><h3>Contact</h3>
+        <p><a href="tel:[TÉLÉPHONE]">📞 [TÉLÉPHONE]</a><br>
+           <a href="mailto:[EMAIL]">✉️ [EMAIL]</a><br>
+           [ADRESSE]<br>[CODE_POSTAL] [VILLE]</p></div>
+      <div><h3>Informations</h3>
+        <p><a href="/mentions-legales.html">Mentions légales</a><br>
+           <a href="/mentions-legales.html#confidentialite">Politique de confidentialité</a></p></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 [NOM ENTREPRISE] — SIRET [SIRET] — TVA non applicable, art. 293 B du CGI</span>
+      <span>[VILLE]</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

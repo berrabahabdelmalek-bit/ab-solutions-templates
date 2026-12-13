@@ -50,6 +50,13 @@ const PHOTOS = {
   agence: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=70",
 };
 
+/* srcSet responsive pour les photos Unsplash (w=640/960/1400) */
+function srcSetUnsplash(url: string) {
+  return [640, 960, 1400]
+    .map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`)
+    .join(", ");
+}
+
 /* Vidéo YouTube du site — remplacez l'ID ci-dessous par celui de votre vidéo */
 const YOUTUBE_ID = "ScMzIvxBSi4";
 
@@ -352,7 +359,7 @@ function FakePhoto({ gradient, label, icon, h = "h-56", img = null }) {
   return (
     <div className={`relative overflow-hidden rounded-2xl ${h}`} style={{ background: gradient }}>
       {img && !err ? (
-        <img src={img} alt={label} loading="lazy" onError={() => setErr(true)}
+        <img src={img} srcSet={srcSetUnsplash(img)} sizes="(max-width: 768px) 100vw, 50vw" width={900} height={600} alt={label} loading="lazy" onError={() => setErr(true)}
           className="absolute inset-0 w-full h-full object-cover" />
       ) : (
         <>
@@ -492,7 +499,7 @@ function Home() {
                   className="w-full text-left rounded-3xl overflow-hidden border border-white/10 bg-slate-900 group cursor-pointer"
                 >
                   <div className="h-36 relative overflow-hidden" style={{ background: d.heroImg }}>
-                    <img src={PHOTOS[k]} alt={d.metier} loading="lazy"
+                    <img src={PHOTOS[k]} srcSet={srcSetUnsplash(PHOTOS[k])} sizes="(max-width: 768px) 100vw, 33vw" width={640} height={360} alt={d.metier} loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
                     <div className="absolute inset-0 flex items-center justify-center">
@@ -1001,6 +1008,10 @@ function DemoPage({ dkey }) {
         <motion.div ref={heroRef} style={{ y: yBg, background: d.heroImg }} className="absolute inset-0" />
         <motion.img
           src={PHOTOS[dkey]}
+          srcSet={srcSetUnsplash(PHOTOS[dkey])}
+          sizes="100vw"
+          width={1400}
+          height={900}
           alt={d.metier}
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
