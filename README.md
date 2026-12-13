@@ -1,5 +1,10 @@
 # AB Solutions Templates
 
+[![CI](https://github.com/berrabahabdelmalek-bit/ab-solutions-templates/actions/workflows/ci.yml/badge.svg)](https://github.com/berrabahabdelmalek-bit/ab-solutions-templates/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](site-generator/)
+[![React 18](https://img.shields.io/badge/react-18-61dafb.svg)](react-8-demos/)
+
 Collection open source de **templates de sites vitrines sur mesure** pour artisans, commerces locaux, indépendants et TPE/PME — optimisés pour la conversion, le SEO local et l'accessibilité.
 
 ## Contenu du dépôt
@@ -50,6 +55,17 @@ python studio_server.py
 ```
 
 Le studio fonctionne **même sans clé API** grâce au générateur de contenu local de secours (mode fallback).
+
+---
+
+## Écosystème AB Solutions
+
+- [ab-motion-studio](https://github.com/berrabahabdelmalek-bit/ab-motion-studio) — studio de vidéos animées (37 styles, rendu local).
+- [ab-prospect-radar](https://github.com/berrabahabdelmalek-bit/ab-prospect-radar) — prospection locale artisans/TPE (SIRENE, OpenStreetMap, audit web).
+- [ab-solutions-templates](https://github.com/berrabahabdelmalek-bit/ab-solutions-templates) — ce dépôt : templates de sites vitrines.
+- Site : [absolutionsweb.fr](https://absolutionsweb.fr)
+
+Historique des changements : [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
