@@ -34,7 +34,7 @@ jobs:
       - name: Build React 8 demos
         working-directory: react-8-demos
         run: npm ci && npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: react-8-demos/dist
 
