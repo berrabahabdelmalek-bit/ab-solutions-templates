@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check site-generator syntax
+      - name: Check site-generator syntax and run unit tests
         run: |
           pip install -r site-generator/requirements.txt
           python -m py_compile site-generator/studio_server.py
+          python -m unittest discover -s tests -v
