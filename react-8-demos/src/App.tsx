@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { MemoryRouter, Routes, Route, Link, useLocation, useNavigate } from "react-router-dom";
+import { HashRouter, Routes, Route, Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -411,7 +411,7 @@ function Home() {
             <a href="#contact" className="hover:text-white transition">Contact</a>
           </nav>
           <div className="flex items-center gap-3">
-            <a href="tel:+33100000000" className="hidden sm:inline text-sm text-slate-300 hover:text-white">📞 01 00 00 00 00</a>
+            <a href="https://absolutionsweb.fr" target="_blank" rel="noreferrer" className="hidden sm:inline text-sm text-slate-300 hover:text-white">🌐 absolutionsweb.fr</a>
             <a href="#contact">
               <Button className="rounded-full bg-gradient-to-r from-[#35d07f] to-[#2f9be0] text-slate-950 font-bold hover:opacity-90">
                 Démarrer mon projet
@@ -915,8 +915,8 @@ function SignatureModule({ d, theme }) {
           <motion.div animate={{ scale: [1, 1.08, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} className="inline-block text-5xl">🚨</motion.div>
           <h2 className="text-3xl md:text-4xl font-extrabold mt-4 text-white">Urgence plomberie 24h/24 ?</h2>
           <p className="text-white/85 mt-3">Intervention en 45 min en moyenne, 7j/7, week-ends et jours fériés.</p>
-          <a href="tel:+33100000000" className="inline-flex items-center gap-2 mt-7 rounded-full bg-white text-red-700 font-extrabold px-8 py-4 text-lg hover:scale-105 transition shadow-xl">
-            📞 Appeler maintenant — 01 00 00 00 00
+          <a href="#resa" className="inline-flex items-center gap-2 mt-7 rounded-full bg-white text-red-700 font-extrabold px-8 py-4 text-lg hover:scale-105 transition shadow-xl">
+            🚨 Demander une intervention urgente
           </a>
         </div>
         <div className="max-w-4xl mx-auto mt-8 flex flex-wrap justify-center gap-3">
@@ -1141,19 +1141,66 @@ function DemoPage({ dkey }) {
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // Ancres internes (#demos, #contact…) : avec HashRouter, le hash porte
+  // la route (#/demo/plombier). On intercepte les ancres simples pour
+  // défiler vers la section sans changer de route.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const lien = (e.target as HTMLElement).closest?.('a[href^="#"]');
+      if (!lien) return;
+      const href = lien.getAttribute("href") || "";
+      if (href.length < 2 || href.startsWith("#/")) return;
+      const cible = document.getElementById(decodeURIComponent(href.slice(1)));
+      if (cible) {
+        e.preventDefault();
+        cible.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return null;
+}
+
+function NotFound() {
+  return (
+    <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-5">
+      <div className="max-w-xl text-center">
+        <div className="text-7xl font-black mb-4">404</div>
+        <h1 className="text-2xl font-extrabold mb-3">Page introuvable</h1>
+        <p className="text-slate-400 mb-8">
+          Cette adresse ne correspond à aucune démo. Choisissez un métier
+          ci-dessous ou revenez à l'accueil.
+        </p>
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {ORDER.map((k) => (
+            <Link key={k} to={`/demo/${k}`}
+              className="px-4 py-2 rounded-full border border-slate-700 hover:border-emerald-400 hover:text-emerald-300 text-sm font-semibold transition">
+              {DEMOS[k].emoji} {DEMOS[k].metier}
+            </Link>
+          ))}
+        </div>
+        <Link to="/">
+          <Button className="rounded-full bg-gradient-to-r from-[#35d07f] to-[#2f9be0] text-slate-950 font-bold hover:opacity-90">
+            Retour à l'accueil
+          </Button>
+        </Link>
+      </div>
+    </main>
+  );
 }
 
 export default function App() {
   return (
-    <MemoryRouter>
+    <HashRouter>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         {ORDER.map((k) => (
           <Route key={k} path={`/demo/${k}`} element={<DemoPage dkey={k} />} />
         ))}
+        <Route path="*" element={<NotFound />} />
       </Routes>
-    </MemoryRouter>
+    </HashRouter>
   );
 }

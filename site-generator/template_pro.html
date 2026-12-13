@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,600;0,900;1,400&family=Space+Grotesk:wght@500;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <!-- EDITOR:START --><script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script><!-- EDITOR:END -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
@@ -55,6 +55,7 @@
       background-clip: padding-box, border-box !important;
     }
 
+    /* EDITOR:START */
     .drag-handle-bar { cursor: grab; user-select: none; }
     .drag-handle-bar:active { cursor: grabbing; }
     .sortable-ghost-highlight {
@@ -75,6 +76,7 @@
     }
 
     .resizable-box { resize: vertical; overflow: hidden; min-height: 200px; }
+    /* EDITOR:END */
   </style>
 
   <script type="application/ld+json">
@@ -85,7 +87,7 @@
 
   <!-- Bandeau -->
   <div id="topBanner" class="relative z-40 bg-slate-900/90 text-white text-xs py-2 px-4 text-center font-medium border-b border-white/10">
-    <span>&#9889; Devis gratuit sous 24h &bull; Secteur prioritaire : <strong class="underline">{{ZONE_GEO}}</strong> &bull; Contact direct : <a href="tel:{{TELEPHONE}}" class="font-bold underline ml-1">{{TELEPHONE}}</a></span>
+    <span>&#9889; Devis gratuit sous 24h &bull; Secteur prioritaire : <strong class="underline">{{ZONE_GEO}}</strong> &bull; Contact direct : <a href="tel:{{TELEPHONE_HREF}}" class="font-bold underline ml-1">{{TELEPHONE}}</a></span>
   </div>
 
   <!-- Header -->
@@ -108,7 +110,7 @@
         <a href="#faq" class="hover:text-indigo-400 transition">FAQ</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="tel:{{TELEPHONE}}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-white text-sm font-semibold">
+        <a href="tel:{{TELEPHONE_HREF}}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-white text-sm font-semibold">
           <i data-lucide="phone-call" class="w-4 h-4 text-indigo-400"></i> {{TELEPHONE}}
         </a>
         <a href="#contact" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/30 transition brutal-btn">
@@ -129,7 +131,7 @@
     <!-- PRESTATIONS -->
     <section id="prestations" class="section-draggable relative z-10 py-20 bg-slate-900/60 border-t border-slate-800 group">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center mb-6">
+        <!-- EDITOR:START --><div class="flex justify-between items-center mb-6">
           <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
             <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
           </span>
@@ -137,7 +139,7 @@
             <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
             <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
           </div>
-        </div>
+        </div><!-- EDITOR:END -->
         <div class="text-center max-w-3xl mx-auto mb-16">
           <span class="inspect-node text-xs uppercase font-extrabold tracking-widest text-indigo-400 mb-3 block">Expertise</span>
           <h2 class="inspect-node text-3xl sm:text-5xl font-black text-white mb-6">{{SECTION_PRESTATIONS_TITLE}}</h2>
@@ -158,7 +160,7 @@
     <!-- PROCESS -->
     <section id="process" class="section-draggable relative z-10 py-20 border-t border-slate-800 group">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center mb-6">
+        <!-- EDITOR:START --><div class="flex justify-between items-center mb-6">
           <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
             <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
           </span>
@@ -166,7 +168,7 @@
             <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
             <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
           </div>
-        </div>
+        </div><!-- EDITOR:END -->
         <div class="text-center max-w-3xl mx-auto mb-16">
           <span class="inspect-node text-xs uppercase font-extrabold tracking-widest text-indigo-400 mb-3 block">Methode</span>
           <h2 class="inspect-node text-3xl sm:text-5xl font-black text-white mb-6">Votre projet en 4 etapes simples</h2>
@@ -199,7 +201,7 @@
     <!-- TARIFS -->
     <section id="tarifs" class="section-draggable relative z-10 py-20 bg-slate-900/50 border-t border-slate-800 group">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center mb-6">
+        <!-- EDITOR:START --><div class="flex justify-between items-center mb-6">
           <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
             <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
           </span>
@@ -207,7 +209,7 @@
             <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
             <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
           </div>
-        </div>
+        </div><!-- EDITOR:END -->
         <div class="text-center max-w-3xl mx-auto mb-16">
           <span class="inspect-node text-xs uppercase font-extrabold tracking-widest text-indigo-400 mb-3 block">Transparence</span>
           <h2 class="inspect-node text-3xl sm:text-5xl font-black text-white mb-6">Nos Formules d'Intervention</h2>
@@ -246,7 +248,7 @@
     <!-- FAQ -->
     <section id="faq" class="section-draggable relative z-10 py-20 border-t border-slate-800 group">
       <div class="max-w-3xl mx-auto px-4">
-        <div class="flex justify-between items-center mb-6">
+        <!-- EDITOR:START --><div class="flex justify-between items-center mb-6">
           <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
             <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
           </span>
@@ -254,7 +256,7 @@
             <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
             <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
           </div>
-        </div>
+        </div><!-- EDITOR:END -->
         <div class="text-center mb-16">
           <h2 class="inspect-node text-3xl font-black text-white">Questions Frequentes</h2>
         </div>
@@ -285,26 +287,28 @@
       <div class="inspect-node brutal-card luxury-card bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl">
         <div class="text-center mb-10">
           <h3 class="text-3xl font-black text-white">Demandez votre devis gratuit</h3>
-          <p class="text-slate-400 text-sm mt-2">Reponse assuree sous 24h &bull; Ou au <a href="tel:{{TELEPHONE}}" class="font-bold text-indigo-400 underline">{{TELEPHONE}}</a></p>
+          <p class="text-slate-400 text-sm mt-2">Reponse assuree sous 24h &bull; Ou au <a href="tel:{{TELEPHONE_HREF}}" class="font-bold text-indigo-400 underline">{{TELEPHONE}}</a></p>
         </div>
-        <form class="space-y-5" name="contact" method="POST" data-netlify="true" onsubmit="event.preventDefault(); alert('Merci ! Votre demande a bien ete prise en compte (mode demo).');">
+        <form class="space-y-5" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Votre nom</label>
-              <input type="text" placeholder="Ex: Thomas Martin" required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
+              <input type="text" name="nom" autocomplete="name" placeholder="Ex: Thomas Martin" required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Votre telephone</label>
-              <input type="tel" placeholder="Ex: 06 12 34 56 78" required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
+              <input type="tel" name="telephone" autocomplete="tel" placeholder="Ex: 06 12 34 56 78" required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Votre commune</label>
-            <input type="text" placeholder="Ex: Lyon, Lyon..." required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
+            <input type="text" name="commune" placeholder="Ex: Lyon, Villeurbanne..." required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Description</label>
-            <textarea rows="4" placeholder="Details du projet..." required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none"></textarea>
+            <textarea rows="4" name="description" placeholder="Details du projet..." required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none"></textarea>
           </div>
           <button type="submit" class="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-xl transition brutal-btn">
             Envoyer ma demande de devis
@@ -322,11 +326,13 @@
         <p class="text-xs mt-1">{{ADRESSE}} &bull; Email : {{EMAIL}} &bull; Tel : {{TELEPHONE}}</p>
       </div>
       <p class="text-xs">
+        <a href="{{MENTIONS_URL}}" class="hover:underline">Mentions légales &amp; confidentialité</a><br>
         Conception web haute performance : <a href="https://absolutionsweb.fr" class="text-indigo-400 hover:underline font-semibold">A.B SOLUTIONS</a>
       </p>
     </div>
   </footer>
 
+  <!-- EDITOR:START -->
   <!-- BARRE DE CONTROLE FLOTTANTE -->
   <div class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-slate-900/95 border border-slate-700 p-2.5 rounded-2xl shadow-2xl backdrop-blur-xl">
     <button onclick="activerModeEdition()" id="btnEditMode" class="p-2.5 rounded-xl hover:bg-slate-800 text-slate-300 transition flex items-center gap-1.5 text-xs font-bold">
@@ -414,9 +420,12 @@
     </div>
   </div>
 
+  <!-- EDITOR:END -->
+
   <script>
     lucide.createIcons();
 
+    /* EDITOR:START */
     // ==========================================
     // 1. DRAG & DROP
     // ==========================================
@@ -549,7 +558,7 @@
         'chatgpt-sidebar', '[data-gpts-theme]', '[data-rendered]',
         'grammarly-extension', 'grammarly-desktop-integration',
         'style[data-grammarly]', 'link[data-grammarly]',
-        'script[src*="grammarly"]', '[class^="gr_"]'
+        'script[src*="grammarly"]', '[class^="gr_"]', 'script[data-studio-token]'
       ];
       selectors.forEach(sel => {
         try { root.querySelectorAll(sel).forEach(el => el.remove()); } catch (e) {}
@@ -587,7 +596,7 @@
       try {
         const res = await fetch('/api/sauvegarder', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-Studio-Token': window.__STUDIO_TOKEN__ || '' },
           body: JSON.stringify({ filename: currentFile, html: fullHtml })
         });
         const d = await res.json();
@@ -601,6 +610,9 @@
       }
     }
 
+    /* EDITOR:END */
+
+    /* SIMULATEUR:START */
     // ==========================================
     // 7. SIMULATEUR DE DEVIS
     // ==========================================
@@ -614,18 +626,26 @@
       document.getElementById('totalEstime').textContent = b.toLocaleString('fr-FR') + ' \u20AC';
     }
 
+    const NOM_ENTREPRISE = {{NOM_ENTREPRISE_JS}};
+    function echapperHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
     function telechargerPDF() {
       const nom = document.getElementById('pdfNomClient').value.trim() || 'Client';
       const tot = document.getElementById('totalEstime').textContent;
       const tpl = `
         <div style="font-family: Arial, sans-serif; padding: 40px; color: #1e293b;">
-          <h2>{{NOM_ENTREPRISE}} &mdash; Devis Estimatif</h2>
-          <p><strong>Destinataire :</strong> ${nom}</p>
+          <h2>${echapperHtml(NOM_ENTREPRISE)} &mdash; Devis Estimatif</h2>
+          <p><strong>Destinataire :</strong> ${echapperHtml(nom)}</p>
           <hr style="margin: 20px 0;">
-          <p style="font-size: 20px;"><strong>Total Estime : ${tot}</strong></p>
+          <p style="font-size: 20px;"><strong>Total Estime : ${echapperHtml(tot)}</strong></p>
         </div>`;
-      html2pdf().from(tpl).set({ filename: 'Devis_{{NOM_ENTREPRISE}}.pdf' }).save();
+      const fichier = 'Devis_' + NOM_ENTREPRISE.replace(/[^\w-]+/g, '_') + '.pdf';
+      html2pdf().from(tpl).set({ filename: fichier }).save();
     }
+    /* SIMULATEUR:END */
   </script>
 </body>
 </html>

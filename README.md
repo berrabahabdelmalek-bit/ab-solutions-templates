@@ -12,7 +12,7 @@ Collection open source de **templates de sites vitrines sur mesure** pour artisa
 | Dossier | Description | Stack |
 |---|---|---|
 | [`html-templates/menuiserie-artisan/`](html-templates/menuiserie-artisan/) | Template multi-pages SEO local pour artisan du bâtiment (JSON-LD `HomeAndConstructionBusiness`, Open Graph, FAQ, formulaire devis) | HTML5 / CSS3 pur (zéro dépendance) |
-| [`react-8-demos/`](react-8-demos/) | Vitrine agence + **8 démos métiers interactives** (Restaurant, Coiffeur, Plombier, Avocat, Médecin, Immobilier, Fitness, Agence) avec routage et animations | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion |
+| [`react-8-demos/`](react-8-demos/) | Vitrine agence + **8 démos métiers interactives** (Restaurant, Coiffeur, Plombier, Avocat, Médecin, Immobilier, Fitness, Agence) avec routage partageable (`#/demo/plombier`, page 404) et animations | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion |
 | [`site-generator/`](site-generator/) | Studio local de génération de sites multi-thèmes (8 thèmes Tailwind + export HTML + fallback sans clé API ou génération IA via API OpenAI-compatible / NVIDIA NIM) | Python 3, HTML/Tailwind |
 
 ---
@@ -33,7 +33,7 @@ Remplacez les balises `[NOM]`, `[DOMAINE]`, `[TÉLÉPHONE]`, `[EMAIL]`, `[VILLE]
 
 ```bash
 cd react-8-demos
-npm install
+npm ci
 npm run dev
 ```
 
@@ -54,7 +54,13 @@ cp studio.env.example studio.env   # optionnel : ajouter NVIDIA_API_KEY
 python studio_server.py
 ```
 
-Le studio fonctionne **même sans clé API** grâce au générateur de contenu local de secours (mode fallback).
+Le studio fonctionne **même sans clé API** grâce au générateur de contenu local de secours (mode fallback, sans aucun appel réseau). La réponse IA, quand elle existe, est validée champ par champ avec repli local par champ invalide.
+
+Sécurité locale : le serveur écoute `127.0.0.1` uniquement et les POST (`/api/generer`, `/api/sauvegarder`) exigent un jeton local injecté dans les pages servies + un contrôle `Host`/`Origin` — un site web visité pendant que le studio tourne ne peut ni générer ni écraser de fichier. Taille de requête bornée (5 Mio), écritures atomiques, fichiers du studio protégés contre l'écrasement.
+
+Contenu généré : tout est échappé (`html.escape`) ; les blocs libres sont du texte échappé par défaut et ne deviennent du HTML brut que si la case explicite du studio est cochée. ID YouTube et URL vidéo validés (http/https uniquement).
+
+**Export production nettoyé** (case dans le studio) : retire l'éditeur visuel, l'inspecteur et les scripts d'édition, CDN épinglés en versions fixes, formulaire Netlify réel (champs nommés + honeypot, sans `alert`), et page `mentions-legales-<entreprise>.html` générée à côté (modèle à compléter : SIRET, hébergeur). Pensez à héberger les deux fichiers ensemble.
 
 ---
 
