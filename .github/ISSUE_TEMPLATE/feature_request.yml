@@ -1,0 +1,10 @@
+name: Nouveau template ou amélioration
+description: Proposer un nouveau template métier ou une amélioration
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposition
+    validations:
+      required: true

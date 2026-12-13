@@ -1,0 +1,10 @@
+name: Signalement de bug
+description: Signaler un problème dans un template ou le générateur
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description du problème
+    validations:
+      required: true
