@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>{{META_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,600;0,900;1,400&family=Space+Grotesk:wght@500;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    .font-jakarta  { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    .font-playfair { font-family: 'Playfair Display', serif !important; }
+    .font-space    { font-family: 'Space Grotesk', sans-serif !important; }
+    .font-inter    { font-family: 'Inter', sans-serif !important; }
+
+    .theme-brutalist .brutal-card {
+      border: 3px solid #000 !important;
+      box-shadow: 6px 6px 0 #000 !important;
+      border-radius: 6px !important;
+      background-color: #fff !important;
+      color: #0f172a !important;
+    }
+    .theme-brutalist .brutal-btn {
+      border: 2px solid #000 !important;
+      box-shadow: 4px 4px 0 #000 !important;
+      transition: all .15s ease;
+    }
+    .theme-luxury .luxury-card {
+      border: 1px solid rgba(212,175,55,.25) !important;
+      background: radial-gradient(circle at 50% 0%, rgba(212,175,55,.05), transparent 70%), #0c0a09 !important;
+    }
+
+    .fx-glass {
+      background: rgba(15,23,42,.75) !important;
+      backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(255,255,255,.15) !important;
+    }
+    .fx-neon {
+      box-shadow: 0 0 25px var(--accent-color, #6366f1) !important;
+      border: 1px solid var(--accent-color, #6366f1) !important;
+    }
+    .fx-gradient-border {
+      border: 2px solid transparent !important;
+      background-image: linear-gradient(rgba(15,23,42,.95), rgba(15,23,42,.95)), linear-gradient(135deg, var(--accent-color, #6366f1), #a855f7) !important;
+      background-origin: border-box !important;
+      background-clip: padding-box, border-box !important;
+    }
+
+    .drag-handle-bar { cursor: grab; user-select: none; }
+    .drag-handle-bar:active { cursor: grabbing; }
+    .sortable-ghost-highlight {
+      opacity: .35 !important;
+      border: 2px dashed #6366f1 !important;
+      background: rgba(99,102,241,.1) !important;
+      border-radius: 1.5rem !important;
+    }
+
+    .inspect-selected-box {
+      outline: 2px solid #6366f1 !important;
+      outline-offset: 3px !important;
+    }
+    .inspect-node { position: relative; transition: outline .15s ease; }
+    .inspect-node:hover {
+      outline: 2px dashed rgba(99,102,241,.5);
+      outline-offset: 2px;
+    }
+
+    .resizable-box { resize: vertical; overflow: hidden; min-height: 200px; }
+  </style>
+
+  <script type="application/ld+json">
+    {{SCHEMA_JSON}}
+  </script>
+</head>
+<body id="pageBody" class="{{CSS_THEME_BASE}} {{THEME_CLASS}} antialiased relative selection:bg-indigo-600 selection:text-white" style="--accent-color: {{COLOR_HEX}};">
+
+  <!-- Bandeau -->
+  <div id="topBanner" class="relative z-40 bg-slate-900/90 text-white text-xs py-2 px-4 text-center font-medium border-b border-white/10">
+    <span>&#9889; Devis gratuit sous 24h &bull; Secteur prioritaire : <strong class="underline">{{ZONE_GEO}}</strong> &bull; Contact direct : <a href="tel:{{TELEPHONE}}" class="font-bold underline ml-1">{{TELEPHONE}}</a></span>
+  </div>
+
+  <!-- Header -->
+  <header id="mainNav" class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div id="logoBadge" class="inspect-node w-11 h-11 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-black shadow-lg">{{INITIALES}}</div>
+        <div>
+          <span class="inspect-node font-black text-xl text-white tracking-tight block">{{NOM_ENTREPRISE}}</span>
+          <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Disponible &bull; {{ZONE_VILLE}}
+          </span>
+        </div>
+      </div>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#prestations" class="hover:text-indigo-400 transition">Prestations</a>
+        {{NAV_LINK_SIMULATEUR}}
+        <a href="#process" class="hover:text-indigo-400 transition">Methode</a>
+        <a href="#tarifs" class="hover:text-indigo-400 transition">Tarifs</a>
+        <a href="#faq" class="hover:text-indigo-400 transition">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="tel:{{TELEPHONE}}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-white text-sm font-semibold">
+          <i data-lucide="phone-call" class="w-4 h-4 text-indigo-400"></i> {{TELEPHONE}}
+        </a>
+        <a href="#contact" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/30 transition brutal-btn">
+          Devis Gratuit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  {{HERO_STRUCTURE_HTML}}
+
+  <!-- CONTENEUR MODULAIRE DRAGGABLE -->
+  <div id="modularContainer" class="space-y-8">
+
+    {{CUSTOM_BLOCK_1}}
+
+    <!-- PRESTATIONS -->
+    <section id="prestations" class="section-draggable relative z-10 py-20 bg-slate-900/60 border-t border-slate-800 group">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-6">
+          <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
+            <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
+          </span>
+          <div class="flex gap-1">
+            <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
+            <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
+          </div>
+        </div>
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="inspect-node text-xs uppercase font-extrabold tracking-widest text-indigo-400 mb-3 block">Expertise</span>
+          <h2 class="inspect-node text-3xl sm:text-5xl font-black text-white mb-6">{{SECTION_PRESTATIONS_TITLE}}</h2>
+          <p class="inspect-node text-slate-400 text-base sm:text-lg">Des interventions de qualite garanties sans mauvaise surprise.</p>
+        </div>
+        <div class="{{SERVICES_CONTAINER_CLASS}}">
+          {{CARDS_SERVICES}}
+        </div>
+      </div>
+    </section>
+
+    {{CUSTOM_BLOCK_2}}
+
+    {{SECTION_SIMULATEUR}}
+
+    {{CUSTOM_BLOCK_3}}
+
+    <!-- PROCESS -->
+    <section id="process" class="section-draggable relative z-10 py-20 border-t border-slate-800 group">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-6">
+          <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
+            <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
+          </span>
+          <div class="flex gap-1">
+            <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
+            <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
+          </div>
+        </div>
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="inspect-node text-xs uppercase font-extrabold tracking-widest text-indigo-400 mb-3 block">Methode</span>
+          <h2 class="inspect-node text-3xl sm:text-5xl font-black text-white mb-6">Votre projet en 4 etapes simples</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="inspect-node brutal-card luxury-card p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
+            <span class="text-4xl font-black text-indigo-500/30 mb-4 block">01</span>
+            <h3 class="font-bold text-lg text-white mb-2">Diagnostic express</h3>
+            <p class="text-sm text-slate-400">Etude de votre besoin par telephone ou formulaire sans attente.</p>
+          </div>
+          <div class="inspect-node brutal-card luxury-card p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
+            <span class="text-4xl font-black text-indigo-500/30 mb-4 block">02</span>
+            <h3 class="font-bold text-lg text-white mb-2">Devis clair en 24h</h3>
+            <p class="text-sm text-slate-400">Chiffrage ferme, transparent, sans surcout cache au cours du projet.</p>
+          </div>
+          <div class="inspect-node brutal-card luxury-card p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
+            <span class="text-4xl font-black text-indigo-500/30 mb-4 block">03</span>
+            <h3 class="font-bold text-lg text-white mb-2">Realisation soignee</h3>
+            <p class="text-sm text-slate-400">Intervention selon les regles de l'art et les normes professionnelles.</p>
+          </div>
+          <div class="inspect-node brutal-card luxury-card p-6 rounded-2xl bg-slate-800/80 border border-slate-700">
+            <span class="text-4xl font-black text-indigo-500/30 mb-4 block">04</span>
+            <h3 class="font-bold text-lg text-white mb-2">Controle & Garantie</h3>
+            <p class="text-sm text-slate-400">Validation conjointe des travaux et service apres-vente dedie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFS -->
+    <section id="tarifs" class="section-draggable relative z-10 py-20 bg-slate-900/50 border-t border-slate-800 group">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-6">
+          <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
+            <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
+          </span>
+          <div class="flex gap-1">
+            <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
+            <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
+          </div>
+        </div>
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="inspect-node text-xs uppercase font-extrabold tracking-widest text-indigo-400 mb-3 block">Transparence</span>
+          <h2 class="inspect-node text-3xl sm:text-5xl font-black text-white mb-6">Nos Formules d'Intervention</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+          <div class="inspect-node brutal-card luxury-card p-8 rounded-3xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Intervention Express</h3>
+              <p class="text-sm text-slate-400 mb-6">Depannage cible, diagnostic et reparation rapide.</p>
+              <div class="text-4xl font-black text-white mb-6">Des 120 &euro;</div>
+            </div>
+            <a href="#contact" class="w-full py-3 rounded-xl border border-slate-700 text-white text-center font-bold hover:bg-indigo-600 transition brutal-btn">Selectionner</a>
+          </div>
+          <div class="inspect-node brutal-card luxury-card p-8 rounded-3xl bg-slate-900 border-2 border-indigo-500 flex flex-col justify-between shadow-2xl">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Projet Cle en Main</h3>
+              <p class="text-sm text-slate-400 mb-6">Renovation, pose complete ou projet d'envergure.</p>
+              <div class="text-4xl font-black text-white mb-6">Sur Mesure</div>
+            </div>
+            <a href="#contact" class="w-full py-3.5 rounded-xl bg-indigo-600 text-white text-center font-bold shadow-lg transition brutal-btn">Demander un chiffrage</a>
+          </div>
+          <div class="inspect-node brutal-card luxury-card p-8 rounded-3xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Suivi & Entretien</h3>
+              <p class="text-sm text-slate-400 mb-6">Maintenance annuelle et revisions preventives.</p>
+              <div class="text-4xl font-black text-white mb-6">Contrat Pro</div>
+            </div>
+            <a href="#contact" class="w-full py-3 rounded-xl border border-slate-700 text-white text-center font-bold hover:bg-indigo-600 transition brutal-btn">Nous contacter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {{CUSTOM_BLOCK_4}}
+
+    <!-- FAQ -->
+    <section id="faq" class="section-draggable relative z-10 py-20 border-t border-slate-800 group">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="flex justify-between items-center mb-6">
+          <span class="drag-handle-bar px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow">
+            <i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-indigo-400"></i> Glisser pour deplacer
+          </span>
+          <div class="flex gap-1">
+            <button onclick="deplacerBlocSec(this, -1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Monter">&#9650;</button>
+            <button onclick="deplacerBlocSec(this, 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-indigo-600 text-white rounded text-xs font-bold border border-slate-700 shadow" title="Descendre">&#9660;</button>
+          </div>
+        </div>
+        <div class="text-center mb-16">
+          <h2 class="inspect-node text-3xl font-black text-white">Questions Frequentes</h2>
+        </div>
+        <div class="space-y-4">
+          {{FAQ_ACCORDIONS}}
+        </div>
+      </div>
+    </section>
+
+    {{CUSTOM_BLOCK_5}}
+
+  </div>
+
+  <!-- SECTEUR -->
+  <section id="secteur" class="relative z-10 py-16 border-t border-b border-slate-800 bg-slate-950">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h3 class="text-2xl font-bold text-white mb-3">Deplacements sans frais supplementaires</h3>
+      <p class="text-slate-400 text-sm mb-8">Sur {{ZONE_GEO}} et les communes voisines :</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        {{COMMUNES_BADGES}}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative z-10 py-24 border-t border-slate-800 bg-slate-900/60">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="inspect-node brutal-card luxury-card bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <div class="text-center mb-10">
+          <h3 class="text-3xl font-black text-white">Demandez votre devis gratuit</h3>
+          <p class="text-slate-400 text-sm mt-2">Reponse assuree sous 24h &bull; Ou au <a href="tel:{{TELEPHONE}}" class="font-bold text-indigo-400 underline">{{TELEPHONE}}</a></p>
+        </div>
+        <form class="space-y-5" name="contact" method="POST" data-netlify="true" onsubmit="event.preventDefault(); alert('Merci ! Votre demande a bien ete prise en compte (mode demo).');">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Votre nom</label>
+              <input type="text" placeholder="Ex: Thomas Martin" required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Votre telephone</label>
+              <input type="tel" placeholder="Ex: 06 12 34 56 78" required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Votre commune</label>
+            <input type="text" placeholder="Ex: Lyon, Lyon..." required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Description</label>
+            <textarea rows="4" placeholder="Details du projet..." required class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-xl transition brutal-btn">
+            Envoyer ma demande de devis
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-12 text-slate-400 text-sm relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <p class="font-bold text-white">&copy; 2026 {{NOM_ENTREPRISE}}</p>
+        <p class="text-xs mt-1">{{ADRESSE}} &bull; Email : {{EMAIL}} &bull; Tel : {{TELEPHONE}}</p>
+      </div>
+      <p class="text-xs">
+        Conception web haute performance : <a href="https://absolutionweb.fr" class="text-indigo-400 hover:underline font-semibold">A.B SOLUTIONS</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- BARRE DE CONTROLE FLOTTANTE -->
+  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-slate-900/95 border border-slate-700 p-2.5 rounded-2xl shadow-2xl backdrop-blur-xl">
+    <button onclick="activerModeEdition()" id="btnEditMode" class="p-2.5 rounded-xl hover:bg-slate-800 text-slate-300 transition flex items-center gap-1.5 text-xs font-bold">
+      <i data-lucide="edit-3" class="w-4 h-4 text-emerald-400"></i>
+      <span class="hidden sm:inline">Texte</span>
+    </button>
+    <button onclick="toggleInspector()" id="btnInspectMode" class="p-2.5 rounded-xl hover:bg-slate-800 text-slate-300 transition flex items-center gap-1.5 text-xs font-bold">
+      <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
+      <span class="hidden sm:inline">Design & Typo</span>
+    </button>
+    <button onclick="sauvegarderSiteEnDirect()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg transition flex items-center gap-1.5">
+      <i data-lucide="save" class="w-4 h-4"></i>
+      <span>Sauvegarder</span>
+    </button>
+  </div>
+
+  <!-- PANNEAU INSPECTEUR -->
+  <div id="inspectorPanel" class="hidden fixed bottom-24 right-6 z-50 p-6 rounded-3xl bg-slate-900/98 border border-slate-700 shadow-2xl w-88 max-h-[85vh] overflow-y-auto backdrop-blur-2xl text-slate-200">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+      <span class="text-xs font-black uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+        <i data-lucide="type" class="w-4 h-4"></i> Typographie & Styles
+      </span>
+      <button onclick="toggleInspector()" class="text-slate-500 hover:text-white">&times;</button>
+    </div>
+
+    <div class="space-y-4 text-xs">
+      <div>
+        <label class="block font-semibold mb-1.5 text-slate-300">Police de caracteres :</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="appliquerPolice('font-jakarta')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold font-jakarta text-left">Modern (Jakarta)</button>
+          <button onclick="appliquerPolice('font-playfair')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold font-playfair text-left">Luxe (Playfair)</button>
+          <button onclick="appliquerPolice('font-space')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold font-space text-left">Tech (Grotesk)</button>
+          <button onclick="appliquerPolice('font-inter')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold font-inter text-left">Neutre (Inter)</button>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800">
+        <label class="block font-semibold mb-1 text-slate-300">Couleur du texte :</label>
+        <div class="flex items-center gap-2 mb-2">
+          <input type="color" id="pickerTextColor" value="#ffffff" oninput="appliquerCouleurTexte(this.value)" class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0">
+          <input type="text" id="textHexTextColor" placeholder="#ffffff" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white font-mono">
+        </div>
+
+        <label class="block font-semibold mb-1 text-slate-300">Texte en degrade :</label>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <div>
+            <span class="text-[10px] text-slate-400 block mb-1">Depart :</span>
+            <input type="color" id="textGrad1" value="#6366f1" oninput="appliquerDegradeTexte()" class="w-full h-7 rounded bg-transparent border-0 cursor-pointer">
+          </div>
+          <div>
+            <span class="text-[10px] text-slate-400 block mb-1">Arrivee :</span>
+            <input type="color" id="textGrad2" value="#ec4899" oninput="appliquerDegradeTexte()" class="w-full h-7 rounded bg-transparent border-0 cursor-pointer">
+          </div>
+        </div>
+        <div class="flex justify-between text-[11px] mb-1">
+          <span class="text-slate-400">Orientation :</span>
+          <span id="textGradAngleText" class="text-indigo-400 font-bold">90&deg;</span>
+        </div>
+        <input type="range" min="0" max="360" value="90" id="textGradAngle" oninput="appliquerDegradeTexte()" class="w-full accent-indigo-600">
+      </div>
+
+      <div class="pt-3 border-t border-slate-800">
+        <label class="block font-semibold mb-1 text-slate-300">Fond du bloc cible :</label>
+        <div class="flex items-center gap-2 mb-2">
+          <input type="color" id="pickerBg" oninput="appliquerFondSolide(this.value)" class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0">
+          <input type="text" id="textHexBg" placeholder="#0f172a" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white font-mono">
+        </div>
+
+        <label class="block font-semibold mb-1 text-slate-300">Fond en degrade :</label>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <input type="color" id="gradBg1" value="#1e1b4b" oninput="appliquerDegradeFond()" class="w-full h-7 rounded bg-transparent border-0 cursor-pointer">
+          <input type="color" id="gradBg2" value="#0f172a" oninput="appliquerDegradeFond()" class="w-full h-7 rounded bg-transparent border-0 cursor-pointer">
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800">
+        <label class="block font-semibold mb-1.5 text-slate-300">Effets Graphiques :</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="appliquerEffet('fx-glass')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">Verre Fume</button>
+          <button onclick="appliquerEffet('fx-neon')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">Neon Glow</button>
+          <button onclick="appliquerEffet('fx-gradient-border')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">Bord Degrade</button>
+          <button onclick="reinitialiserStyles()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400">Reinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // ==========================================
+    // 1. DRAG & DROP
+    // ==========================================
+    const cont = document.getElementById('modularContainer');
+    if (cont) {
+      new Sortable(cont, {
+        animation: 250,
+        handle: '.drag-handle-bar',
+        ghostClass: 'sortable-ghost-highlight',
+        onEnd: function () { console.log("Nouvel ordre enregistre."); }
+      });
+    }
+
+    // ==========================================
+    // 2. DEPLACEMENT PAR FLECHES
+    // ==========================================
+    function deplacerBlocSec(btn, direction) {
+      const section = btn.closest('.section-draggable');
+      if (!section) return;
+      if (direction === -1 && section.previousElementSibling) {
+        section.parentNode.insertBefore(section, section.previousElementSibling);
+      } else if (direction === 1 && section.nextElementSibling) {
+        section.parentNode.insertBefore(section.nextElementSibling, section);
+      }
+    }
+    // Alias retro-compatibilite
+    const deplacerSection = deplacerBlocSec;
+
+    // ==========================================
+    // 3. MODE EDITION TEXTE
+    // ==========================================
+    let editMode = false;
+    function activerModeEdition() {
+      editMode = !editMode;
+      document.designMode = editMode ? "on" : "off";
+      const b = document.getElementById('btnEditMode');
+      b.classList.toggle('bg-emerald-600', editMode);
+      b.classList.toggle('text-white', editMode);
+    }
+
+    // ==========================================
+    // 4. INSPECTEUR TYPO
+    // ==========================================
+    let selectedEl = null;
+    let inspectMode = false;
+
+    function toggleInspector() {
+      inspectMode = !inspectMode;
+      document.getElementById('inspectorPanel').classList.toggle('hidden', !inspectMode);
+      document.getElementById('btnInspectMode').classList.toggle('bg-indigo-600', inspectMode);
+      if (!inspectMode && selectedEl) {
+        selectedEl.classList.remove('inspect-selected-box');
+        selectedEl = null;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!inspectMode) return;
+      if (e.target.closest('#inspectorPanel') || e.target.closest('.fixed') || e.target.closest('.drag-handle-bar')) return;
+
+      const target = e.target.closest('.inspect-node') || e.target.closest('h1, h2, h3, p, a, button, section');
+      if (!target) {
+        if (selectedEl) selectedEl.classList.remove('inspect-selected-box');
+        selectedEl = null;
+        return;
+      }
+      if (selectedEl) selectedEl.classList.remove('inspect-selected-box');
+      selectedEl = target;
+      selectedEl.classList.add('inspect-selected-box');
+    });
+
+    function appliquerPolice(fontClass) {
+      if (!selectedEl) return;
+      selectedEl.classList.remove('font-jakarta', 'font-playfair', 'font-space', 'font-inter');
+      selectedEl.classList.add(fontClass);
+    }
+
+    function appliquerCouleurTexte(val) {
+      if (!selectedEl) return;
+      selectedEl.style.removeProperty('-webkit-background-clip');
+      selectedEl.style.removeProperty('-webkit-text-fill-color');
+      selectedEl.style.color = val;
+      document.getElementById('textHexTextColor').value = val;
+    }
+
+    function appliquerDegradeTexte() {
+      if (!selectedEl) return;
+      const c1 = document.getElementById('textGrad1').value;
+      const c2 = document.getElementById('textGrad2').value;
+      const angle = document.getElementById('textGradAngle').value;
+      document.getElementById('textGradAngleText').textContent = angle + '\u00B0';
+      selectedEl.style.backgroundImage = `linear-gradient(${angle}deg, ${c1}, ${c2})`;
+      selectedEl.style.webkitBackgroundClip = 'text';
+      selectedEl.style.webkitTextFillColor = 'transparent';
+    }
+
+    function appliquerFondSolide(val) {
+      if (!selectedEl) return;
+      selectedEl.style.setProperty('background', val, 'important');
+      document.getElementById('textHexBg').value = val;
+    }
+
+    function appliquerDegradeFond() {
+      if (!selectedEl) return;
+      const c1 = document.getElementById('gradBg1').value;
+      const c2 = document.getElementById('gradBg2').value;
+      selectedEl.style.setProperty('background', `linear-gradient(135deg, ${c1}, ${c2})`, 'important');
+    }
+
+    function appliquerEffet(fxClass) {
+      if (!selectedEl) return;
+      selectedEl.classList.remove('fx-glass', 'fx-neon', 'fx-gradient-border');
+      selectedEl.classList.add(fxClass);
+    }
+
+    function reinitialiserStyles() {
+      if (!selectedEl) return;
+      selectedEl.removeAttribute('style');
+      selectedEl.classList.remove('fx-glass', 'fx-neon', 'fx-gradient-border', 'font-jakarta', 'font-playfair', 'font-space', 'font-inter');
+      selectedEl.classList.add('inspect-selected-box');
+    }
+
+    // ==========================================
+    // 5. NETTOYAGE DU DOM AVANT SAUVEGARDE
+    //    (retire les injections d'extensions + Tailwind CDN)
+    // ==========================================
+    function nettoyerDOMAvantSave(root) {
+      // Injections d'extensions navigateur (ChatGPT, Grammarly, etc.)
+      const selectors = [
+        'chatgpt-sidebar', '[data-gpts-theme]', '[data-rendered]',
+        'grammarly-extension', 'grammarly-desktop-integration',
+        'style[data-grammarly]', 'link[data-grammarly]',
+        'script[src*="grammarly"]', '[class^="gr_"]'
+      ];
+      selectors.forEach(sel => {
+        try { root.querySelectorAll(sel).forEach(el => el.remove()); } catch (e) {}
+      });
+
+      // Style injecte au runtime par Tailwind CDN
+      root.querySelectorAll('head > style').forEach(s => {
+        const txt = s.textContent || "";
+        if (txt.includes("tailwindcss v") || txt.includes("--tw-border-spacing-x") || txt.includes("--tw-ring-color")) {
+          s.remove();
+        }
+      });
+
+      // Attributs poses par les extensions sur <body>
+      if (root.body) {
+        root.body.removeAttribute('data-new-gr-c-s-check-loaded');
+        root.body.removeAttribute('data-gr-ext-installed');
+      }
+    }
+
+    // ==========================================
+    // 6. SAUVEGARDE SUR DISQUE
+    // ==========================================
+    async function sauvegarderSiteEnDirect() {
+      if (selectedEl) selectedEl.classList.remove('inspect-selected-box');
+      document.designMode = "off";
+
+      // Clonage propre du document pour eviter les injections
+      const clone = document.documentElement.cloneNode(true);
+      nettoyerDOMAvantSave(clone);
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+
+      const currentFile = window.location.pathname.replace(/^\/+/, '') || 'site.html';
+
+      try {
+        const res = await fetch('/api/sauvegarder', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename: currentFile, html: fullHtml })
+        });
+        const d = await res.json();
+        if (d.success) {
+          alert("\u2728 Sauvegarde effectuee avec succes sur le disque !");
+        } else {
+          alert("Erreur de sauvegarde : " + (d.error || "inconnue"));
+        }
+      } catch (e) {
+        alert("Erreur serveur : " + e.message);
+      }
+    }
+
+    // ==========================================
+    // 7. SIMULATEUR DE DEVIS
+    // ==========================================
+    function recalculerDevis() {
+      const f = document.getElementById('devisForm');
+      if (!f) return;
+      let b = 0;
+      const p = f.querySelector('input[name="prestation"]:checked');
+      if (p) b += parseFloat(p.value);
+      f.querySelectorAll('input[name="options"]:checked').forEach(o => b += parseFloat(o.value));
+      document.getElementById('totalEstime').textContent = b.toLocaleString('fr-FR') + ' \u20AC';
+    }
+
+    function telechargerPDF() {
+      const nom = document.getElementById('pdfNomClient').value.trim() || 'Client';
+      const tot = document.getElementById('totalEstime').textContent;
+      const tpl = `
+        <div style="font-family: Arial, sans-serif; padding: 40px; color: #1e293b;">
+          <h2>{{NOM_ENTREPRISE}} &mdash; Devis Estimatif</h2>
+          <p><strong>Destinataire :</strong> ${nom}</p>
+          <hr style="margin: 20px 0;">
+          <p style="font-size: 20px;"><strong>Total Estime : ${tot}</strong></p>
+        </div>`;
+      html2pdf().from(tpl).set({ filename: 'Devis_{{NOM_ENTREPRISE}}.pdf' }).save();
+    }
+  </script>
+</body>
+</html>

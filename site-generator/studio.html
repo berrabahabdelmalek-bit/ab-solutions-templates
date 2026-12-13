@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.B SOLUTIONS — Studio d'Architecture Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased font-sans selection:bg-indigo-600 selection:text-white">
+
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-xl sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-black text-white shadow-lg">AB</div>
+        <div>
+          <span class="font-bold text-base text-white block leading-tight">A.B SOLUTIONS</span>
+          <span class="text-xs text-indigo-400 font-medium">Studio d'Architecture & Styles Primes</span>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Moteur Pret
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-3">Conception Visuelle Multi-Architectures</h1>
+      <p class="text-slate-400 text-sm max-w-2xl mx-auto">Choisissez une structure architecturale authentique et personnalisez jusqu'a 5 blocs de contenu libre.</p>
+    </div>
+
+    <form id="studioForm" class="space-y-8">
+
+      <!-- 1. IDENTITE -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+          <i data-lucide="building-2" class="w-5 h-5 text-indigo-400"></i> 1. Identite & Coordonnees Client
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Nom de l'entreprise *</label>
+            <input type="text" id="nom" required placeholder="Ex: Plomberie Dupont" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Activite / Metier *</label>
+            <input type="text" id="activite" required placeholder="Ex: Chauffagiste & Renovation" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Zone d'intervention *</label>
+            <input type="text" id="zone" required placeholder="Ex: Lyon, Nord-Isere, Lyon" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Points forts</label>
+            <input type="text" id="atouts" placeholder="Ex: Devis en 24h, Garantie decennale" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Telephone *</label>
+            <input type="tel" id="tel" required placeholder="Ex: 06 12 34 56 78" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Email</label>
+            <input type="email" id="email" placeholder="contact@artisan.fr" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none">
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. STYLES -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+          <i data-lucide="layout" class="w-5 h-5 text-indigo-400"></i> 2. Architecture & ADN du Site
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-h-72 overflow-y-auto pr-2 mt-4">
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="1" checked class="hidden">
+            <span class="font-bold text-xs text-white block">01. Dark Minimalist</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Typographie geante asymetrique, esprit portfolio moderne.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="2" class="hidden">
+            <span class="font-bold text-xs text-white block">02. Cyberpunk SaaS</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Glow neon violet/cyan, reflets et halos futuristes.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="3" class="hidden">
+            <span class="font-bold text-xs text-white block">03. Bento Grid Apple</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Organisation en boites modulaires et cartes inegales.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="4" class="hidden">
+            <span class="font-bold text-xs text-white block">04. Glass Flou Spatial</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Verre fume multicouches avec flou arriere-plan.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="5" class="hidden">
+            <span class="font-bold text-xs text-white block">05. Neo-Brutalisme</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Contours noirs epais 3px, ombres portees nettes et dynamiques.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="6" class="hidden">
+            <span class="font-bold text-xs text-white block">06. Luxe & Haute Lignee</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Typographie Serif fine, noir onyx et reflets dores.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="7" class="hidden">
+            <span class="font-bold text-xs text-white block">07. Artisanat & Terre</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Tons chauds terracotta, esprit matieres nobles et bois.</span>
+          </label>
+          <label class="p-4 rounded-xl border border-slate-700 bg-slate-800/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40 block">
+            <input type="radio" name="tpl_id" value="8" class="hidden">
+            <span class="font-bold text-xs text-white block">08. BTP & Performance</span>
+            <span class="text-[10px] text-slate-400 block mt-1">Noir carbone et jaune chantier contraste.</span>
+          </label>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center gap-3">
+          <input type="color" id="primaryColorPicker" value="#6366f1" class="w-9 h-9 rounded-xl cursor-pointer bg-transparent border-0">
+          <input type="text" id="primaryColorText" value="#6366f1" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs font-mono uppercase">
+          <span class="text-xs text-slate-500">Nuancier infini d'accentuation generale</span>
+        </div>
+      </div>
+
+      <!-- 3. MEDIAS -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i data-lucide="sliders" class="w-5 h-5 text-indigo-400"></i> 3. Modules Medias & Outils
+        </h2>
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-800/60 border border-slate-700 mb-3">
+          <div><span class="font-bold text-sm text-white block">Simulateur de Devis + Export PDF</span></div>
+          <input type="checkbox" id="has_simulateur" checked class="w-5 h-5 accent-indigo-600 rounded">
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700">
+          <div class="flex items-center justify-between mb-3">
+            <div><span class="font-bold text-sm text-white block">Video dans le Hero (a cote du titre)</span></div>
+            <input type="checkbox" id="has_video" onchange="document.getElementById('videoInputs').classList.toggle('hidden', !this.checked)" class="w-5 h-5 accent-indigo-600 rounded">
+          </div>
+          <div id="videoInputs" class="hidden pt-3 border-t border-slate-700/60 grid sm:grid-cols-2 gap-3">
+            <select id="v_type" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="1">Video YouTube (Identifiant)</option>
+              <option value="2">Lien Fichier MP4 Direct</option>
+            </select>
+            <input type="text" id="v_media" placeholder="ID YouTube (ex: dQw4w9WgXcQ)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. BLOCS LIBRES -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+          <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i> 4. Les 5 Blocs Personnalises Libres
+        </h2>
+        <p class="text-xs text-slate-400 mb-6">Collez ici le code de vos widgets ou balises photos :</p>
+
+        <div class="space-y-4 text-xs">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-300">Emplacement 1 (Juste sous le Hero) :</label>
+            <textarea id="block1" rows="2" placeholder="Ex : Galerie photos ou carte Google Maps..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-300">Emplacement 2 (Apres les Prestations) :</label>
+            <textarea id="block2" rows="2" placeholder="Ex : Widget Avis Google..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-300">Emplacement 3 (Apres le Devis Express) :</label>
+            <textarea id="block3" rows="2" placeholder="Ex : Banniere promotionnelle..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-300">Emplacement 4 (Avant la FAQ) :</label>
+            <textarea id="block4" rows="2" placeholder="Ex : Logos partenaires..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-300">Emplacement 5 (Apres la FAQ / Avant Contact) :</label>
+            <textarea id="block5" rows="2" placeholder="Ex : Video presentation..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" id="btnSubmit" class="w-full py-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-black text-base shadow-2xl transition flex items-center justify-center gap-3">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span id="btnText">Generer le Site Haute Performance</span>
+      </button>
+    </form>
+
+    <div id="statusBox" class="hidden mt-8 p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-center">
+      <div class="flex items-center justify-center gap-2 text-emerald-400 font-bold mb-2">
+        <i data-lucide="check-circle-2" class="w-5 h-5"></i> Site Web Cree avec Succes !
+      </div>
+      <p id="statusMsg" class="text-xs text-slate-300 mb-4"></p>
+      <a id="btnPreview" href="#" target="_blank" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition">
+        <i data-lucide="external-link" class="w-4 h-4"></i> Ouvrir le site
+      </a>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    const pColor = document.getElementById('primaryColorPicker');
+    const tColor = document.getElementById('primaryColorText');
+    pColor.addEventListener('input', () => tColor.value = pColor.value);
+    tColor.addEventListener('input', () => pColor.value = tColor.value);
+
+    document.getElementById('studioForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const btnText = document.getElementById('btnText');
+      btn.disabled = true;
+      btnText.textContent = "Generation IA Nvidia en cours...";
+
+      const payload = {
+        nom: document.getElementById('nom').value.trim(),
+        activite: document.getElementById('activite').value.trim(),
+        zone: document.getElementById('zone').value.trim(),
+        atouts: document.getElementById('atouts').value.trim() || "Devis gratuit 24h, Garantie decennale",
+        tel: document.getElementById('tel').value.trim(),
+        email: document.getElementById('email').value.trim() || "contact@client.fr",
+        adresse: document.getElementById('zone').value.split(',')[0].trim(),
+        template_id: document.querySelector('input[name="tpl_id"]:checked').value,
+        color_hex: pColor.value,
+        has_simulateur: document.getElementById('has_simulateur').checked,
+        has_video: document.getElementById('has_video').checked,
+        v_type: document.getElementById('v_type').value,
+        v_media: document.getElementById('v_media').value.trim() || "dQw4w9WgXcQ",
+        block1: document.getElementById('block1').value.trim(),
+        block2: document.getElementById('block2').value.trim(),
+        block3: document.getElementById('block3').value.trim(),
+        block4: document.getElementById('block4').value.trim(),
+        block5: document.getElementById('block5').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/generer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (d.success) {
+          document.getElementById('statusBox').classList.remove('hidden');
+          document.getElementById('statusMsg').textContent = `Fichier genere : ${d.filename}`;
+          document.getElementById('btnPreview').href = `/${d.filename}`;
+        } else {
+          alert("Erreur : " + d.error);
+        }
+      } catch (err) {
+        alert("Erreur serveur.");
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = "Generer le Site Haute Performance";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+studio.env
+site_*.html
+output/
+.DS_Store

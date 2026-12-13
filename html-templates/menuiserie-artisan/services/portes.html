@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portes sur mesure à [VILLE] — Entrée, intérieures & garage | [NOM]</title>
+  <meta name="description" content="Fabricant de portes sur mesure à [VILLE] ([CODE_POSTAL]). Portes d'entrée, intérieures et de garage en aluminium, PVC et bois. Devis gratuit sous 48h.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.[DOMAINE].fr/services/portes.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+
+  <!-- SCHEMA.ORG SERVICE -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Portes sur mesure",
+    "description": "Fabrication et pose de portes d'entrée, intérieures et de garage à [VILLE] et dans le Nord-Isère.",
+    "provider": {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "[NOM ENTREPRISE]",
+      "telephone": "[TÉLÉPHONE]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "[ADRESSE]",
+        "addressLocality": "[VILLE]",
+        "postalCode": "[CODE_POSTAL]",
+        "addressCountry": "FR"
+      }
+    },
+    "areaServed": [
+      { "@type": "City", "name": "[VILLE]" },
+      { "@type": "City", "name": "[COMMUNE_2]" },
+      { "@type": "City", "name": "[COMMUNE_3]" }
+    ]
+  }
+  </script>
+
+  <!-- REPRENDRE EXACTEMENT LE CSS DE index.html ICI -->
+  <style>
+  /* Colle ici tout le CSS de index.html (entre <style> et </style>) */
+  </style>
+
+  <!-- Style additionnel pour la page service -->
+  <style>
+    .breadcrumb {
+      padding: 16px 0; font-size: 13.5px; color: var(--muted);
+      background: var(--sand); border-bottom: 1px solid var(--line);
+    }
+    .breadcrumb a { color: var(--amber); font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero-service { background: linear-gradient(135deg, var(--sand), #FDF0DC); padding: 60px 0 80px; }
+    .materiaux, .types { background: white; }
+    .types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .type-card {
+      padding: 28px 24px; background: var(--sand); border: 1px solid var(--line);
+      border-radius: var(--radius); transition: 0.25s;
+    }
+    .type-card:hover { background: white; box-shadow: 0 16px 40px rgba(74,44,26,0.08); }
+    .type-card .tc-icon { font-size: 32px; margin-bottom: 14px; }
+    .type-card h3 { margin-bottom: 10px; }
+    .type-card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .type-card ul { list-style: none; font-size: 13.5px; color: var(--muted); }
+    .type-card li { padding: 4px 0; display: flex; gap: 8px; }
+    .type-card li::before { content: "✓"; color: var(--green); font-weight: 900; }
+    .temoignage { background: var(--cream); padding: 60px 0; }
+    .temoignage-box {
+      max-width: 800px; margin: 0 auto; background: white;
+      padding: 40px; border-radius: var(--radius); text-align: center;
+      box-shadow: 0 12px 30px rgba(74,44,26,0.08);
+    }
+    .temoignage-box .quote { font-size: 20px; font-style: italic; color: var(--ink); margin-bottom: 22px; line-height: 1.5; }
+    .temoignage-box .author { font-weight: 800; color: var(--wood); font-size: 15px; }
+    .temoignage-box .author span { display: block; font-weight: 500; color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+    .maillage { background: var(--sand); padding: 60px 0; }
+    .maillage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .maillage-card {
+      display: block; padding: 24px; background: white;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      transition: 0.25s; text-decoration: none;
+    }
+    .maillage-card:hover { border-color: var(--amber); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(74,44,26,0.08); }
+    .maillage-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .maillage-card p { font-size: 13.5px; color: var(--muted); }
+    @media (max-width: 1024px) {
+      .types-grid, .maillage-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .types-grid, .maillage-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER identique à index.html, avec .active sur Portes -->
+<header>
+  <div class="container nav">
+    <a href="/" class="logo"><div class="logo-mark">MN</div>[NOM ENTREPRISE]</a>
+    <nav class="nav-links">
+      <div class="has-sub">
+        <a href="/#services" class="active">Services</a>
+        <div class="sub-menu">
+          <a href="/services/fenetres.html">Fenêtres</a>
+          <a href="/services/portes.html">Portes</a>
+          <a href="/services/volets.html">Volets</a>
+          <a href="/services/portails.html">Portails</a>
+          <a href="/services/verrieres.html">Verrières</a>
+          <a href="/services/moustiquaires.html">Moustiquaires</a>
+          <a href="/services/abris-carports.html">Abris & Carports</a>
+        </div>
+      </div>
+      <a href="/#realisations">Réalisations</a>
+      <a href="/#showroom">Showroom</a>
+      <a href="/#avis">Avis</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a href="tel:[TÉLÉPHONE]" class="btn btn-phone">📞 Devis gratuit</a>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="/">Accueil</a> → <a href="/#services">Services</a> → <strong>Portes</strong>
+  </div>
+</div>
+
+<main>
+
+<!-- HERO SERVICE -->
+<section class="hero-service">
+  <div class="container">
+    <span class="eyebrow">📍 [VILLE] & Nord-Isère</span>
+    <h1>Portes sur mesure à [VILLE] — Fabrication & Pose</h1>
+    <p>Portes d'entrée, portes intérieures et portes de garage fabriquées dans notre atelier et posées par nos équipes. Aluminium, PVC, bois et acier. Devis gratuit sous 48h.</p>
+    <div class="hero-actions">
+      <a href="#devis" class="btn btn-primary">Demander un devis gratuit</a>
+      <a href="tel:[TÉLÉPHONE]" class="btn btn-secondary">📞 [TÉLÉPHONE]</a>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI CHOISIR -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pourquoi nous choisir</span>
+      <h2>Des portes conçues pour durer et vous sécuriser</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Sécurité certifiée</h3>
+        <p>Toutes nos portes d'entrée respectent les normes A2P. Serrures multipoints, blindage et vitrages feuilletés disponibles.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📏</div>
+        <h3>Sur-mesure intégral</h3>
+        <p>Dimensions, coloris (RAL au choix), matériaux, sens d'ouverture, poignées : chaque porte est unique.</p>
+      </div>
+      <div class="card">
+        <div class="icon">👷</div>
+        <h3>Pose par nos équipes</h3>
+        <p>Nos menuisiers salariés assurent la pose. Un seul interlocuteur, de la prise de mesures à la garantie décennale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES DE PORTES -->
+<section class="types">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Nos portes</span>
+      <h2>Trois familles de portes, une seule exigence : la qualité</h2>
+    </div>
+    <div class="types-grid">
+      <div class="type-card">
+        <div class="tc-icon">🚪</div>
+        <h3>Portes d'entrée</h3>
+        <p>Le premier contact avec votre maison. Sécurité, isolation et esthétique au plus haut niveau.</p>
+        <ul>
+          <li>Aluminium avec rupture de pont thermique</li>
+          <li>Bois massif ou exotique</li>
+          <li>PVC haut de gamme</li>
+          <li>Options : vitrage, imposte, judas, poignée connectée</li>
+        </ul>
+      </div>
+      <div class="type-card">
+        <div class="tc-icon">🏠</div>
+        <h3>Portes intérieures</h3>
+        <p>Habillage, séparation, harmonie : la porte intérieure structure votre intérieur au quotidien.</p>
+        <ul>
+          <li>Portes à peindre ou pré-finies</li>
+          <li>Portes à galandage (coulissantes)</li>
+          <li>Portes vitrées (verre clair, dépoli, trempé)</li>
+          <li>Grandes largeurs (PMR, double vantaux)</li>
+        </ul>
+      </div>
+      <div class="type-card">
+        <div class="tc-icon">🚗</div>
+        <h3>Portes de garage</h3>
+        <p>Basculantes, sectionnelles, latérales. Motorisation et automatisme disponibles.</p>
+        <ul>
+          <li>Portes sectionnelles (isolation optimale)</li>
+          <li>Portes basculantes (budget maîtrisé)</li>
+          <li>Motorisation Silvelox / Somfy</li>
+          <li>Cellule de sécurité et éclairage intégré</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGE -->
+<section class="temoignage">
+  <div class="container">
+    <div class="temoignage-box">
+      <div class="avis-stars" style="font-size: 26px; margin-bottom: 20px;">★★★★★</div>
+      <p class="quote">« Nous avons remplacé notre porte d'entrée et nos portes intérieures. Le résultat est superbe, l'isolation est incomparable. Équipe ponctuelle et soignée. »</p>
+      <div class="author">Claire & Julien M.<span>[VILLE] ([CODE_POSTAL]) — 5 portes posées en 3 jours</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="realisation">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Nos réalisations</span>
+      <h2>Quelques portes posées récemment</h2>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Porte d'entrée aluminium à [VILLE]" loading="lazy">
+        <div class="gallery-caption">Porte d'entrée alu<span>[VILLE] ([CODE_POSTAL])</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Porte de garage sectionnelle à [COMMUNE_2]" loading="lazy">
+        <div class="gallery-caption">Porte sectionnelle motorisée<span>[COMMUNE_2] (38230)</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80" alt="Portes intérieures sur mesure à [COMMUNE_3]" loading="lazy">
+        <div class="gallery-caption">Portes intérieures alu<span>[COMMUNE_3] (38300)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" style="background: white;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Tout savoir sur nos portes</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>Quel est le délai pour une porte sur mesure ?</h3>
+        <p>Comptez 4 à 6 semaines entre la validation du devis et la pose finale, selon le matériau et les options choisies.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Mes anciennes portes sont-elles reprises ?</h3>
+        <p>Oui, nous déposons et évacuons les anciennes portes sans surcoût. La déchetterie est incluse dans le devis.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Quelles aides pour une porte d'entrée ?</h3>
+        <p>Une porte d'entrée performante peut être éligible à MaPrimeRénov' et aux CEE, avec TVA réduite à 5,5 % pour la rénovation. Nous vous accompagnons.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Proposez-vous des portes blindées ?</h3>
+        <p>Oui, nous proposons des portes certifiées A2P BP1, BP2 ou BP3, selon le niveau de sécurité souhaité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS -->
+<section id="devis" class="contact">
+  <div class="container">
+    <div class="section-head" style="text-align:center; margin-bottom: 35px;">
+      <span class="eyebrow" style="background: rgba(217,119,6,0.2); color: #FCD34D;">Devis gratuit</span>
+      <h2 style="color: white;">Votre projet de portes commence ici</h2>
+      <p style="color: #E7CDB4;">Remplissez ce formulaire, nous vous recontactons sous 48h ouvrées.</p>
+    </div>
+    <div class="form-card" style="max-width: 720px; margin: 0 auto;">
+      <form name="devis-portes" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="devis-portes">
+        <div class="form-grid">
+          <div class="field">
+            <label for="p-nom">Nom *</label>
+            <input type="text" id="p-nom" name="nom" required>
+          </div>
+          <div class="field">
+            <label for="p-tel">Téléphone *</label>
+            <input type="tel" id="p-tel" name="telephone" required>
+          </div>
+          <div class="field full">
+            <label for="p-email">E-mail</label>
+            <input type="email" id="p-email" name="email">
+          </div>
+          <div class="field full">
+            <label for="p-commune">Commune *</label>
+            <input type="text" id="p-commune" name="commune" required>
+          </div>
+          <div class="field full">
+            <label for="p-type">Type de porte *</label>
+            <select id="p-type" name="type" required>
+              <option value="" disabled selected>Choisir...</option>
+              <option>Porte d'entrée</option>
+              <option>Porte intérieure</option>
+              <option>Porte de garage</option>
+              <option>Plusieurs types</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="p-msg">Décrivez votre projet *</label>
+            <textarea id="p-msg" name="message" required placeholder="Nombre de portes, matériau souhaité, dimensions approximatives..."></textarea>
+          </div>
+        </div>
+        <button type="submit">ENVOYER MA DEMANDE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAILLAGE INTERNE -->
+<section class="maillage">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Découvrir aussi</span>
+      <h2>Nos autres spécialités de menuiserie</h2>
+    </div>
+    <div class="maillage-grid">
+      <a href="/services/fenetres.html" class="maillage-card">
+        <h3>🪟 Fenêtres</h3>
+        <p>PVC, aluminium et bois pour une isolation optimale.</p>
+      </a>
+      <a href="/services/volets.html" class="maillage-card">
+        <h3>🪵 Volets</h3>
+        <p>Roulants, battants et persiennes sur mesure.</p>
+      </a>
+      <a href="/services/portails.html" class="maillage-card">
+        <h3>🏡 Portails</h3>
+        <p>Aluminium, PVC et bois, avec motorisation.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER identique à index.html -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>[NOM ENTREPRISE]</h4>
+        <p>Menuisier fabricant à [VILLE] ([CODE_POSTAL]). Fenêtres, portes, volets, portails, verrières, moustiquaires et abris sur mesure.</p>
+      </div>
+      <div>
+        <h4>Nos services</h4>
+        <div class="footer-links">
+          <a href="/services/fenetres.html">Fenêtres</a>
+          <a href="/services/portes.html">Portes</a>
+          <a href="/services/volets.html">Volets</a>
+          <a href="/services/portails.html">Portails</a>
+          <a href="/services/verrieres.html">Verrières</a>
+          <a href="/services/moustiquaires.html">Moustiquaires</a>
+          <a href="/services/abris-carports.html">Abris & carports</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="tel:[TÉLÉPHONE]">📞 [TÉLÉPHONE]</a>
+          <a href="mailto:[EMAIL]">✉️ [EMAIL]</a>
+          <span>[ADRESSE]<br>[CODE_POSTAL] [VILLE]</span>
+        </div>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <div class="footer-links">
+          <a href="/mentions-legales.html">Mentions légales</a>
+          <a href="/politique-confidentialite.html">Politique de confidentialité</a>
+          <a href="/cgv.html">CGV</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 [NOM ENTREPRISE] — SIRET [SIRET] — TVA non applicable, art. 293 B du CGI</span>
+      <span>[VILLE] • Nord-Isère</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
