@@ -11,7 +11,7 @@ jobs:
       - name: Build React 8 demos
         working-directory: react-8-demos
         run: npm install && npm run build
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Check site-generator syntax and run unit tests
